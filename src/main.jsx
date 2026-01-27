@@ -7,7 +7,7 @@ import { RouterProvider } from "react-router/dom";
 import RootLayout from './Layout/RootLayout.jsx';
 import Home from './components/Home/Home.jsx';
 import AllJobs from './components/AllJobs/AllJobs.jsx';
-import AddJobs from './components/AddJobs/AddJobs.jsx';
+// import AddJobs from './components/AddJobs/AddJobs.jsx';
 import AuthProvider from './Context/AuthProvider.jsx';
 import Login from './components/Login/Login.jsx';
 import Register from './components/Register/Register.jsx';
@@ -23,6 +23,7 @@ import DashboardHome from './pages/dashboard/DashboardHome.jsx';
 import Profile from './pages/dashboard/Profile/Profile.jsx';
 import About from './pages/About/About.jsx';
 import Contact from './pages/Contact/Contact.jsx';
+import AddJob from './components/AddJobs/AddJobs.jsx';
 
 
 const router = createBrowserRouter([
@@ -38,10 +39,10 @@ const router = createBrowserRouter([
         path: "allJobs",
         Component: AllJobs
       },
-      {
-        path: "addJob",
-        element:<PrivateRouter><AddJobs></AddJobs></PrivateRouter>
-      },
+      // {
+      //   path: "addJob",
+      //   element:<PrivateRouter><AddJobs></AddJobs></PrivateRouter>
+      // },
       {
         path: "myTasks",
         element: <PrivateRouter><MyAcceptedTasks></MyAcceptedTasks></PrivateRouter>
@@ -95,6 +96,10 @@ const router = createBrowserRouter([
     {
       path:"profile",
       element:<Profile></Profile>
+    },
+    {
+      path:"addJob",
+      element:<AddJob></AddJob>
     },
     {
       path: 'myTasks',

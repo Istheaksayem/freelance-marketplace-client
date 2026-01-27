@@ -16,7 +16,7 @@ const Profile = () => {
     useEffect(() => {
         if (user?.email) {
             axios
-                .get(`http://localhost:3000/users/profile?email=${user.email}`)
+                .get(`https://freelance-marketplace-server-zeta.vercel.app/users/profile?email=${user.email}`)
                 .then(res => {
                     setProfile(res.data);
                     setFormData(res.data);
@@ -32,7 +32,7 @@ const Profile = () => {
         e.preventDefault();
 
         const res = await axios.patch(
-            `http://localhost:3000/users/profile?email=${user.email}`,
+            `https://freelance-marketplace-server-zeta.vercel.app/users/profile?email=${user.email}`,
             formData
         );
 

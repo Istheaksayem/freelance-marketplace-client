@@ -3,8 +3,8 @@ import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { AuthContext } from "../Context/AuthContext";
 
 const DashboardLayout = () => {
-  const {logout} =use(AuthContext)
-  const navigate =useNavigate()
+  const { logout } = use(AuthContext)
+  const navigate = useNavigate()
 
   const handleLogout = () => {
     logout()
@@ -62,6 +62,7 @@ const DashboardLayout = () => {
 
           <ul className="menu space-y-1">
             <li><NavLink to="/dashboard" end>Dashboard Home</NavLink></li>
+            <li><NavLink to="/dashboard/addJob">Add Job</NavLink></li>
             <li><NavLink to="/dashboard/myTasks">My Tasks</NavLink></li>
             <li><NavLink to="/dashboard/myAddedJob">My Added Jobs</NavLink></li>
           </ul>

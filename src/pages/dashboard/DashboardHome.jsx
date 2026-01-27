@@ -15,18 +15,18 @@ const DashboardHome = () => {
     useEffect(() => {
         if (userEmail) {
             // 1. Fetch Stats (Cards er jonno)
-            axios.get(`http://localhost:3000/dashboard-stats?email=${userEmail}`)
+            axios.get(`https://freelance-marketplace-server-zeta.vercel.app/dashboard-stats?email=${userEmail}`)
                 .then(res => {
                     setStats(res.data);
                 })
                 .catch(err => console.error("Stats fetch error:", err));
 
             // 2. Fetch Chart Data
-            axios.get(`http://localhost:3000/chart-data?email=${userEmail}`)
+            axios.get(`https://freelance-marketplace-server-zeta.vercel.app/chart-data?email=${userEmail}`)
                 .then(res => setChartData(res.data));
 
             // 3. Fetch Recent Jobs (Table er jonno)
-            axios.get(`http://localhost:3000/myAddedJobs?email=${userEmail}`)
+            axios.get(`https://freelance-marketplace-server-zeta.vercel.app/myAddedJobs?email=${userEmail}`)
                 .then(res => setRecentJobs(res.data.slice(0, 5))); 
         }
     }, [userEmail]); // userEmail change holei call hobe
